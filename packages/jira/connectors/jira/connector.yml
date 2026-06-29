@@ -1,0 +1,30 @@
+kind: connector
+id: common.connectors.jira
+type: jira
+name: Jira
+description: Atlassian Jira Cloud — JQL search and issues (email + API token, Basic auth).
+icon: SquareKanban
+fields:
+  base_url:
+    type: string
+    required: true
+    description: Site base URL (https://your-site.atlassian.net).
+  email:
+    type: string
+    required: true
+    description: Atlassian account email.
+  api_token:
+    type: string
+    required: true
+    secret: true
+    description: Atlassian API token.
+
+# ── Studio metadata (ignored by the engine validator) ──
+client: connectors/jira/client.py
+operations:
+  - common.connectors.jira.search
+  - common.connectors.jira.createIssue
+ui:
+  color: "#0052cc"
+  group: DevOps
+  menu: Jira

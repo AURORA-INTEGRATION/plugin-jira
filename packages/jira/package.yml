@@ -1,0 +1,6 @@
+name: jira
+version: 1.0.0
+description: Atlassian Jira Cloud — JQL search and issues (email + API token, Basic auth).
+hidden: true
+dependencies:
+  - httpx

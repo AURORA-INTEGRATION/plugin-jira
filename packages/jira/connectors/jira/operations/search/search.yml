@@ -1,0 +1,18 @@
+kind: python_service
+id: common.connectors.jira.search
+name: Jira — Search (JQL)
+description: Search issues with a JQL query.
+script: connectors/jira/operations/search/search.py
+input:
+  jira_alias: { type: string, required: true, description: Jira connector instance alias. }
+  jql: { type: string, required: true, description: JQL query (e.g. project=ABC AND status=Open). }
+  max_results: { type: integer, required: false, default: 50, description: Max issues. }
+output:
+  status_code: { type: integer }
+  body: { type: any, description: Search result with issues array. }
+ui:
+  mode: form
+  operation: search
+  fields:
+    - { name: jql, label: JQL, type: code, required: true }
+    - { name: max_results, label: Max results, type: number, default: 50 }

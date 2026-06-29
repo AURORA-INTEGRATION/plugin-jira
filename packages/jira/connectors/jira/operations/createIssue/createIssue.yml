@@ -1,0 +1,16 @@
+kind: python_service
+id: common.connectors.jira.createIssue
+name: Jira — Create issue
+description: Create an issue from a fields object.
+script: connectors/jira/operations/createIssue/createIssue.py
+input:
+  jira_alias: { type: string, required: true, description: Jira connector instance alias. }
+  fields: { type: object, required: true, description: Issue fields (project, summary, issuetype...). }
+output:
+  status_code: { type: integer }
+  body: { type: any, description: Created issue (id, key). }
+ui:
+  mode: form
+  operation: createIssue
+  fields:
+    - { name: fields, label: Fields (JSON), type: code, language: json, required: true }
